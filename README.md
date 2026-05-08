@@ -248,7 +248,7 @@ x-advisor/
 ### Local Development
 
 ```bash
-git clone https://github.com/xquik/x-advisor.git
+git clone https://github.com/cberktavsan/x-advisor.git
 cd x-advisor
 claude --plugin-dir .
 ```
