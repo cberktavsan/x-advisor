@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Claude plugin that turns X algorithm knowledge into action.</strong><br/>
-  Analyzes your writing style, generates optimized tweets, scores them, and posts — all through conversational AI.
+  Analyzes your writing style, generates optimized tweets, scores them, and posts - all through conversational AI.
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 ## Screenshots
 
 <p align="center">
-  <img src="assets/style-profile.png" width="600" alt="Style Profile — Radar chart and niche distribution" />
+  <img src="assets/style-profile.png" width="600" alt="Style Profile - Radar chart and niche distribution" />
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/key-findings.png" width="600" alt="Key Findings — strengths, warnings, and critical issues" />
+  <img src="assets/key-findings.png" width="600" alt="Key Findings - strengths, warnings, and critical issues" />
 </p>
 
 <p align="center">
@@ -42,14 +42,14 @@
 
 | Capability | Description |
 |------------|-------------|
-| **Style Analysis** | Analyzes any X account — detects niche, tone, writing patterns, and scores across 5 dimensions |
+| **Style Analysis** | Analyzes any X account - detects niche, tone, writing patterns, and scores across 5 dimensions |
 | **Tweet Generation** | Produces 3 algorithm-optimized alternatives for any topic, matching your personal style |
 | **Thread Builder** | Creates hook → body → CTA threads with per-tweet scoring |
 | **Tweet Scoring** | Evaluates any tweet against 16 algorithm rules with a visual breakdown |
 | **Trend Radar** | Surfaces trending topics filtered by your niche |
 | **Style Comparison** | Side-by-side comparison with any account |
 | **Smart Posting** | Posts with approval, handles threads via reply chains, auto-moves links to first reply |
-| **Profile Memory** | Remembers your style across sessions — no re-analysis needed |
+| **Profile Memory** | Remembers your style across sessions - no re-analysis needed |
 
 Everything is backed by real algorithm data from [X's open-source ranking algorithm](https://github.com/twitter/the-algorithm) and xquik's real-time API.
 
@@ -61,26 +61,26 @@ Everything is backed by real algorithm data from [X's open-source ranking algori
 claude plugin add github:cberktavsan/x-advisor
 ```
 
-Then run `/x-advisor` — the plugin will guide you through connecting xquik automatically (opens your browser, you paste the API key, done).
+Then run `/x-advisor`. The plugin guides you through Xquik's OAuth 2.1 connection in your browser. No API key is required for this path.
 
 ### Claude Desktop
 
 1. Add the plugin from the local directory or marketplace
-2. Run `/x-advisor` — the setup wizard handles everything
+2. Run `/x-advisor`. The setup wizard handles the OAuth 2.1 connection.
 
 ### Manual MCP Setup (optional)
 
-If you prefer to set up xquik manually:
+Use the API-key fallback only when your Claude client supports custom MCP headers:
 
 ```bash
-claude mcp add xquik --transport http --url https://xquik.com/mcp --header "x-api-key: YOUR_API_KEY"
+claude mcp add --transport http --header "x-api-key: YOUR_API_KEY" xquik https://xquik.com/mcp
 ```
 
-Get your API key at [xquik.com/dashboard/api-keys](https://xquik.com/dashboard/api-keys) (free account at [xquik.com/register](https://xquik.com/register)).
+Create and manage API keys in the [Xquik dashboard](https://dashboard.xquik.com/).
 
-### Free Tier
+### Access and Billing
 
-The free tier covers style analysis, tweet composition, scoring, and trends. An optional subscription unlocks tweet posting, engagement metrics, and profile data.
+Xquik-backed features follow the current endpoint eligibility, account plan, and prepaid-credit rules. Review [Billing and Pricing](https://docs.xquik.com/guides/billing) before paid or high-volume calls. Private reads, writes, persistent resources, and bulk jobs require explicit approval.
 
 ## Commands
 
@@ -138,7 +138,7 @@ The plugin embeds 16 rules from X's ranking algorithm:
 |--------|--------|---------|
 | Reply | **27x** | Most valuable signal. Every tweet should trigger replies. |
 | Quote tweet | 25x | High-value signal for authority building. |
-| Retweet | 20x | Shareability matters — lists, insights, and threads get RT'd. |
+| Retweet | 20x | Shareability matters - lists, insights, and threads get RT'd. |
 | Profile visit | 12x | Strong hook → profile click → follow. |
 | Video view | 10x | 2s+ watch counts. Video content has massive reach potential. |
 | Like | 1x | Baseline signal. Necessary but not sufficient. |
@@ -163,35 +163,22 @@ radar:
   viral: 30
 ```
 
-Subsequent sessions load this instantly — no re-analysis needed. Profile refreshes automatically after 7 days.
+Subsequent sessions load this instantly - no re-analysis needed. Profile refreshes automatically after 7 days.
 
 ### Visual Reports
 
 All charts render as artifacts in Claude Desktop using the [xquik design system](https://xquik.com):
 
-- **Radar Chart** — 5-dimension style profile (Engagement, Consistency, Diversity, Authority, Viral)
-- **Bar Chart** — Niche/topic distribution
-- **Gauge Meter** — Tweet score with color-coded thresholds
-- **Breakdown Bars** — 8-dimension scoring detail
-- **Comparison Table** — Side-by-side account metrics
-- **Thread Summary** — Per-tweet score card
+- **Radar Chart** - 5-dimension style profile (Engagement, Consistency, Diversity, Authority, Viral)
+- **Bar Chart** - Niche/topic distribution
+- **Gauge Meter** - Tweet score with color-coded thresholds
+- **Breakdown Bars** - 8-dimension scoring detail
+- **Comparison Table** - Side-by-side account metrics
+- **Thread Summary** - Per-tweet score card
 
-### Freemium Model
+### Access Model
 
-| Feature | Free | Subscription |
-|---------|:----:|:------------:|
-| Style analysis | ✅ | ✅ |
-| Tweet generation | ✅ | ✅ |
-| Tweet scoring | ✅ | ✅ |
-| Trend radar | ✅ | ✅ |
-| Drafts | ✅ | ✅ |
-| Style comparison | ✅ | ✅ |
-| Tweet posting | — | ✅ |
-| Engagement metrics | — | ✅ |
-| Profile data | — | ✅ |
-| X trending topics | — | ✅ |
-
-If a paid feature is requested without a subscription, the plugin provides a checkout link and continues with free features — it never blocks the session.
+The plugin discovers current Xquik routes through MCP. Availability can vary by endpoint, plan, prepaid-credit balance, and authentication context. Keep account and billing changes in the dashboard. Never create a checkout, top up saved payment methods, or change account credentials from an agent workflow.
 
 ## Architecture
 
@@ -248,7 +235,7 @@ x-advisor/
 ### Local Development
 
 ```bash
-git clone https://github.com/xquik/x-advisor.git
+git clone https://github.com/cberktavsan/x-advisor.git
 cd x-advisor
 claude --plugin-dir .
 ```
@@ -257,10 +244,12 @@ Use `/reload-plugins` in Claude Code to pick up changes without restarting.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT - see [LICENSE](LICENSE) for details.
 
 ---
 
 <p align="center">
   Built by <a href="https://xquik.com">xquik</a> · Real-time X data platform
 </p>
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
